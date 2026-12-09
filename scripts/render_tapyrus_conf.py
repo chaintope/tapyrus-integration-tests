@@ -45,6 +45,12 @@ class TapyrusConfRenderer:
     port= to a value here would silently desync from what -connect actually dials,
     breaking every P2P edge with nothing listening on the other end. See
     doc/work-done.md.
+
+    No `bind=` either: a bind from the config file makes tapyrusd listen even
+    with -connect (an explicit bind means "listen on it"), which would turn core-7,
+    the one node that must never listen (-connect, no -listen), into a listener the
+    seeder reports. Without a bind, every node listens on all interfaces by default,
+    and only -connect switches listening off, as core-7's args rely on.
     """
 
     def __init__(self, network_id):
@@ -52,7 +58,6 @@ class TapyrusConfRenderer:
 
     def render(self):
         return (
-            "bind=0.0.0.0\n"
             "rpcallowip=0.0.0.0/0\n"
             "\n"
             "server=1\n"
